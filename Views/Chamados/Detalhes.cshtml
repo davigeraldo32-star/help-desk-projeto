@@ -1,0 +1,42 @@
+@model HelpDeskMvc.Models.Chamado
+
+@{
+    ViewData["Title"] = "Detalhes do Produto";
+}
+
+<div class="container mt-4">
+    <h2>Detalhes do Produto: @Model.Titulo</h2>
+    <hr/>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            Informações do Produto no Estoque
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <strong>NOME:</strong>
+                    <p class="fs-5">@Model.Titulo</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Preço:</strong>
+                    <p class="fs-5 text-success">@Model.Preco.ToString("C")</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Quantidade em Estoque:</strong>
+                    <p class="fs-5">@Model.Quantidade unidades</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Fornecedor Cadastrado:</strong>
+                    <p class="fs-5">@Model.Fornecedores</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Categoria:</strong>
+                    <p class="fs-5">@Model.Categoria</p>
+                </div>
+        </div>
+        <div class="card-footer">
+            <a asp-controller="Chamados" asp-action="Index" class="btn btn-secondary">Voltar para o Estoque</a>
+        </div>
+    </div>
+</div>
